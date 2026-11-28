@@ -3,15 +3,26 @@
  */
 
 import { qrToSvg, qrToPngBlob } from './qr.js';
+import spotifyIcon from '../images/icons/spotify.svg';
+import appleMusicIcon from '../images/icons/apple-music.svg';
+import youtubeIcon from '../images/icons/youtube.svg';
+import amazonMusicIcon from '../images/icons/amazon-music.svg';
+
+const ICONS = {
+  spotify: spotifyIcon,
+  'apple-music': appleMusicIcon,
+  youtube: youtubeIcon,
+  'amazon-music': amazonMusicIcon,
+};
 
 const songs = window.LISTEN_SONGS || [];
 const siteListen = window.SITE_LISTEN || [];
 
 const PLATFORMS = [
-  { key: 'spotifyUrl', name: 'Spotify', icon: 'images/icons/spotify.svg' },
-  { key: 'appleMusicUrl', name: 'Apple Music', icon: 'images/icons/apple-music.svg' },
-  { key: 'youtubeUrl', name: 'YouTube', icon: 'images/icons/youtube.svg' },
-  { key: 'amazonMusicUrl', name: 'Amazon Music', icon: 'images/icons/amazon-music.svg' },
+  { key: 'spotifyUrl', name: 'Spotify', icon: spotifyIcon },
+  { key: 'appleMusicUrl', name: 'Apple Music', icon: appleMusicIcon },
+  { key: 'youtubeUrl', name: 'YouTube', icon: youtubeIcon },
+  { key: 'amazonMusicUrl', name: 'Amazon Music', icon: amazonMusicIcon },
 ];
 
 function formatTime(sec) {
@@ -231,7 +242,7 @@ function renderSong(song) {
       : siteListen.map((l) => ({
           name: l.name,
           url: l.url,
-          icon: `images/icons/${l.icon}.svg`,
+          icon: ICONS[l.icon] || '',
         }));
 
   for (const item of linksToRender) {
