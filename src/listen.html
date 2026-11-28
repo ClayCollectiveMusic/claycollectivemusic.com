@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head.ejs', {
+    data,
+    title: 'Listen | Clay Collective Music',
+    description: 'Listen to Clay Collective Music on Spotify, Apple Music, YouTube, Amazon Music, or right in your browser.',
+    keywords: 'Clay Collective, worship music, listen, Spotify, Apple Music, YouTube, Amazon Music',
+    ogTitle: 'Listen | Clay Collective Music',
+    ogDescription: 'Stream Clay Collective Music on your favorite platform or listen right here.',
+    canonical: 'listen.html'
+  }) %>
+</head>
+<body>
+
+  <%- include('partials/nav.ejs', { data, activePage: 'music' }) %>
+
+  <main>
+    <section class="section listen-section">
+      <div class="container">
+
+        <!-- Single song landing view (populated by listen.js when ?song= matches) -->
+        <div id="listen-song-view" hidden>
+          <article class="listen-card" id="listen-card">
+            <img class="listen-art" id="listen-art" src="" alt="" width="400" height="400" />
+
+            <header class="listen-header">
+              <h1 id="listen-title"></h1>
+              <p class="listen-subtitle">
+                <a href="music.html" id="listen-album-link"></a>
+              </p>
+            </header>
+
+            <div class="listen-content">
+              <div class="listen-preview" id="listen-preview">
+                <button type="button" class="listen-play-btn" id="listen-play-btn" aria-label="Play preview">
+                  <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                  </svg>
+                </button>
+                <div class="listen-progress-bar" id="listen-progress-bar" role="slider" tabindex="0"
+                     aria-label="Audio seek bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="listen-waveform" id="listen-waveform"></div>
+                  <div class="listen-waveform-played" id="listen-waveform-played"></div>
+                  <div class="listen-progress-fill" id="listen-progress-fill"></div>
+                </div>
+                <span class="listen-time" id="listen-time">0:00 / 0:00</span>
+                <a class="listen-download-btn" id="listen-download-btn" href="#" download
+                   title="Download MP3" aria-label="Download MP3" hidden>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/>
+                  </svg>
+                </a>
+              </div>
+
+              <div class="listen-platforms" id="listen-platforms"></div>
+
+              <div class="listen-resources" id="listen-resources" hidden></div>
+            </div>
+
+            <footer class="listen-share-footer">
+              <div class="listen-qr-box" id="listen-qr"></div>
+              <div class="listen-share-actions">
+                <span class="sr-only" id="share-url"></span>
+                <span class="copy">
+                  <button type="button" class="copy-button btn btn-primary btn-sm" command="--copy" commandfor="share-url">
+                    <svg class="copy-icon-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <svg class="copy-icon-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Copy link</span>
+                  </button>
+                  <span class="tip" role="status"></span>
+                </span>
+                <span class="copy">
+                  <button type="button" class="copy-button btn btn-outline btn-sm" id="listen-qr-copy">
+                    <svg class="copy-icon-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7"/>
+                      <rect x="14" y="3" width="7" height="7"/>
+                      <rect x="3" y="14" width="7" height="7"/>
+                      <path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h2"/>
+                    </svg>
+                    <svg class="copy-icon-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Copy QR</span>
+                  </button>
+                  <span class="tip" role="status"></span>
+                </span>
+                <span class="copy">
+                  <button type="button" class="btn btn-outline btn-sm" id="listen-native-share" hidden>Share&hellip;</button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+            </footer>
+          </article>
+
+          <p class="listen-back-row">
+            <a href="listen.html">Browse all songs</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="music.html">Full music catalog &amp; downloads</a>
+          </p>
+        </div>
+
+        <!-- Directory view (when no ?song= param or unknown slug) -->
+        <div id="listen-directory-view" hidden>
+          <div class="listen-dir-header">
+            <h1>Listen &amp; Share</h1>
+            <p class="subtitle">Pick a song to open its dedicated listen and share page with streaming links and a QR code.</p>
+            <div class="accent-line"></div>
+          </div>
+          <div class="listen-directory" id="listen-directory"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer.ejs', { data }) %>
+
+  <script>
+    var LISTEN_SONGS = <%- JSON.stringify(data.generateListenData(data.albums)) %>;
+    var SITE_LISTEN = <%- JSON.stringify(data.site.listen) %>;
+  </script>
+  <script type="module" src="/js/listen.js"></script>
+</body>
+</html>

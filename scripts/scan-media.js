@@ -238,3 +238,35 @@ export function generatePlayerData(albums) {
 
   return songs;
 }
+
+/**
+ * Generates the full song list for listen.html (every track, with or without stems).
+ */
+export function generateListenData(albums) {
+  const songs = [];
+
+  for (const album of albums) {
+    for (const track of album.tracks) {
+      songs.push({
+        slug: `${album.slug}--${track.slug}`,
+        trackSlug: track.slug,
+        name: track.name,
+        albumName: album.name,
+        albumSlug: album.slug,
+        albumYear: album.year || '',
+        artUrl: album.artUrl || '',
+        mp3Url: track.mp3Url || '',
+        waveformUrl: track.waveformUrl || '',
+        hasStems: track.stems.length > 0,
+        stemsLink: track.stemsLink || '',
+        masterUrl: track.masterUrl || '',
+        spotifyUrl: track.spotifyUrl || '',
+        youtubeUrl: track.youtubeUrl || '',
+        appleMusicUrl: track.appleMusicUrl || '',
+        amazonMusicUrl: track.amazonMusicUrl || '',
+      });
+    }
+  }
+
+  return songs;
+}
